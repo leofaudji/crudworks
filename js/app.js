@@ -516,6 +516,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const navbar = document.getElementById('navbar');
     
     const updateNavbar = () => {
+        const islands = document.querySelectorAll('.nav-island');
+        if (islands.length > 0) {
+            islands.forEach(el => {
+                el.classList.toggle('bg-white/95', window.scrollY > 10);
+                el.classList.toggle('bg-white/90', window.scrollY <= 10);
+            });
+            return;
+        }
         if (window.scrollY > 10) {
             navbar.classList.remove('bg-white/90');
             navbar.classList.add('bg-white/95', 'shadow-sm');

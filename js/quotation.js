@@ -303,6 +303,15 @@ Mohon informasi jadwal presentasi demo dan ketersediaan alur kustomisasinya. Ter
                 if (branchBtn) branchBtn.click();
             });
         });
+
+        // Handle industry quick-path links from navbar dropdown
+        document.querySelectorAll('[data-preset-jump]').forEach(link => {
+            link.addEventListener('click', () => {
+                const targetPreset = link.dataset.presetJump;
+                const matchingBtn = document.querySelector(`.quote-preset-btn[data-preset="${targetPreset}"]`);
+                if (matchingBtn) matchingBtn.click();
+            });
+        });
     }
     initQuotePresets();
 

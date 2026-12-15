@@ -165,7 +165,7 @@
                 heroCard.style.setProperty('--mouse-y', `${(y * 100).toFixed(1)}%`);
             });
             heroCard.addEventListener('click', (e) => {
-                if (e.target.closest('a')) return;
+                if (e.target.closest('a, .hero-sandbox-btn')) return;
                 const modeBtn = e.target.closest('.hero-mode-btn');
                 if (modeBtn) {
                     switchHeroMode(modeBtn.dataset.heroMode);
@@ -173,6 +173,41 @@
                 }
                 const nextMode = heroModeOrder[(currentHeroIdx + 1) % heroModeOrder.length];
                 switchHeroMode(nextMode);
+            });
+
+            // Interactive Mini-Sandbox POS inside Hero Console
+            let sandboxRevenue = 14850000;
+            let sandboxReceipts = 142;
+            let sandboxSeq = 1083;
+            heroCard.addEventListener('click', (e) => {
+                const btn = e.target.closest('.hero-sandbox-btn');
+                if (!btn || !heroConsoleBody) return;
+                e.stopPropagation();
+
+                const itemName = btn.dataset.item || 'Produk';
+                const price = parseInt(btn.dataset.price || '0', 10);
+                sandboxRevenue += price;
+                sandboxReceipts += 1;
+                const strukId = `#CW-${sandboxSeq++}`;
+
+                const revEl = heroConsoleBody.querySelector('#hero-sandbox-revenue');
+                const cntEl = heroConsoleBody.querySelector('#hero-sandbox-count');
+                if (revEl) revEl.textContent = 'Rp ' + sandboxRevenue.toLocaleString('id-ID');
+                if (cntEl) cntEl.textContent = `${sandboxReceipts} Struk`;
+
+                const rowsWrap = heroConsoleBody.querySelector('.rounded-xl.border.bg-white');
+                if (rowsWrap) {
+                    const rowEls = rowsWrap.querySelectorAll('.flex.items-center.justify-between.py-1');
+                    if (rowEls.length > 0) {
+                        const newRow = document.createElement('div');
+                        newRow.className = 'flex items-center justify-between py-1 border-b border-[#F1F3F4] text-[#3C4043] bg-[#E6F4EA] rounded px-1 transition-colors duration-700';
+                        newRow.innerHTML = `<span class="text-[#1E8E3E] font-semibold">${strukId}</span><span class="truncate mx-2">${itemName} (x1) • QRIS</span><span class="font-bold text-[#137333] tabular-nums">+Rp ${price.toLocaleString('id-ID')}</span>`;
+                        rowEls[0].parentNode.insertBefore(newRow, rowEls[0]);
+                        if (rowEls.length >= 3) rowEls[rowEls.length - 1].remove();
+                        setTimeout(() => newRow.classList.remove('bg-[#E6F4EA]'), 800);
+                    }
+                }
+                heroModes.pos.html = heroConsoleBody.innerHTML;
             });
             heroStage.addEventListener('mouseleave', () => {
                 heroTilt = { rx: 4, ry: -8 };
@@ -302,6 +337,20 @@
     initHeroLiveTicker();
 
     function initMobileStickyCTA() {
+        const promoBar = document.getElementById('promo-bar');
+        const closePromoBtn = document.getElementById('close-promo-bar');
+        if (promoBar) {
+            if (sessionStorage.getItem('cw_promo_closed') === '1') {
+                promoBar.classList.add('hidden');
+            }
+            if (closePromoBtn) {
+                closePromoBtn.addEventListener('click', () => {
+                    promoBar.classList.add('hidden');
+                    sessionStorage.setItem('cw_promo_closed', '1');
+                });
+            }
+        }
+
         const bar = document.getElementById('mobile-sticky-cta');
         if (!bar) return;
         const waBtn = document.querySelector('a[aria-label="Konsultasi WhatsApp"]');
