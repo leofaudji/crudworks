@@ -37,7 +37,12 @@ error_log
 access_log
 logs/
 
-# Database dumps and temporary scratch scripts
+# Database dumps, backups, and temporary scratch scripts
+backups/
+backup/
+*.sql.gz
+*.zip
+*.tar.gz
 scratch/
 tmp/
 temp/
