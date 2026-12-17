@@ -173,8 +173,9 @@
             <div class="flex items-center justify-between h-16">
                 <!-- Left: Brand + Inline Architectural Nav -->
                 <div class="flex items-center gap-6">
-                    <a href="#home" class="flex items-center gap-2 shrink-0">
-                        <img src="css/logo.png" alt="CRUDWorks Logo" class="h-7 w-auto" width="126" height="28">
+                    <a href="#home" class="flex flex-col items-start justify-center w-[162px] shrink-0 leading-none">
+                        <img src="css/logo.png" alt="CRUDWorks Logo" class="h-auto w-full" width="162" height="36">
+                        <span class="mt-0.5 block w-full whitespace-nowrap text-[11px] font-semibold tracking-normal text-[#5F6368]">Cloud, Software, &amp; Integration</span>
                     </a>
 
                     <span class="hidden md:block h-5 w-px bg-[#E8EAED]" aria-hidden="true"></span>
@@ -1647,79 +1648,81 @@
     </section>
     </main>
 
-    <!-- Enterprise Security & Compliance Trust Strip -->
-    <div class="bg-[#F8F9FA] border-t border-[#DADCE0] py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-5">
-                <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#137333] inline-flex items-center gap-2">
-                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-                    <span>INFRASTRUKTUR CLOUD TERKELOLA &amp; AMAN</span>
-                </p>
-                <p class="text-xs text-[#5F6368]">
-                    Server, keamanan data, dan pembaruan sistem dikelola penuh oleh tim engineer profesional CRUDWorks.
-                </p>
-            </div>
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 items-center">
-                <div class="flex items-center gap-3 p-3 rounded-xl bg-white border border-[#E8EAED]">
-                    <div class="w-8 h-8 rounded-lg bg-[#E6F4EA] text-[#137333] flex items-center justify-center text-xs shrink-0">
-                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
-                    </div>
-                    <div>
-                        <p class="text-xs font-bold text-[#202124]">Enkripsi SSL 256-Bit</p>
-                        <p class="text-[11px] text-[#5F6368]">Transmisi data terenkripsi</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-3 p-3 rounded-xl bg-white border border-[#E8EAED]">
-                    <div class="w-8 h-8 rounded-lg bg-[#FDF2EE] text-[#D97757] flex items-center justify-center text-xs shrink-0">
-                        <i class="fa-solid fa-database" aria-hidden="true"></i>
-                    </div>
-                    <div>
-                        <p class="text-xs font-bold text-[#202124]">Backup Cloud Harian</p>
-                        <p class="text-[11px] text-[#5F6368]">Otomatis &amp; siap dipulihkan</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-3 p-3 rounded-xl bg-white border border-[#E8EAED]">
-                    <div class="w-8 h-8 rounded-lg bg-[#E6F4EA] text-[#137333] flex items-center justify-center text-xs shrink-0">
-                        <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
-                    </div>
-                    <div>
-                        <p class="text-xs font-bold text-[#202124]">Standar PSAK / SAK EMKM</p>
-                        <p class="text-[11px] text-[#5F6368]">Format laporan siap audit</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-3 p-3 rounded-xl bg-white border border-[#E8EAED]">
-                    <div class="w-8 h-8 rounded-lg bg-[#FDF2EE] text-[#D97757] flex items-center justify-center text-xs shrink-0">
-                        <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
-                    </div>
-                    <div>
-                        <p class="text-xs font-bold text-[#202124]">Isolasi Data &amp; RBAC</p>
-                        <p class="text-[11px] text-[#5F6368]">Hak akses ketat per jabatan</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- Footer -->
     <footer class="bg-[#F8F9FA] text-[#5F6368] pt-16 pb-10 border-t border-[#DADCE0]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <section aria-labelledby="infrastructure-heading" class="mb-10 border-b border-[#DADCE0] pb-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 lg:items-end gap-3 lg:gap-8">
+                    <div class="lg:col-span-5">
+                        <h2 id="infrastructure-heading" class="font-display text-lg sm:text-xl font-bold text-[#202124]">
+                            Infrastruktur cloud terkelola &amp; aman
+                        </h2>
+                    </div>
+                    <p class="lg:col-span-7 text-sm leading-relaxed text-[#5F6368]">
+                        Server, keamanan data, dan pembaruan sistem dikelola penuh oleh tim engineer profesional CRUDWorks.
+                    </p>
+                </div>
+                <ul class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <li class="flex items-center gap-3 rounded-xl border border-[#E8EAED] bg-white p-4">
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E6F4EA] text-sm text-[#137333]" aria-hidden="true">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+                        <span>
+                            <span class="block text-sm font-bold text-[#202124]">Enkripsi SSL 256-Bit</span>
+                            <span class="mt-0.5 block text-xs text-[#5F6368]">Transmisi data terenkripsi</span>
+                        </span>
+                    </li>
+                    <li class="flex items-center gap-3 rounded-xl border border-[#E8EAED] bg-white p-4">
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FDF2EE] text-sm text-[#D97757]" aria-hidden="true">
+                            <i class="fa-solid fa-database"></i>
+                        </span>
+                        <span>
+                            <span class="block text-sm font-bold text-[#202124]">Backup Cloud Harian</span>
+                            <span class="mt-0.5 block text-xs text-[#5F6368]">Otomatis &amp; siap dipulihkan</span>
+                        </span>
+                    </li>
+                    <li class="flex items-center gap-3 rounded-xl border border-[#E8EAED] bg-white p-4">
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E6F4EA] text-sm text-[#137333]" aria-hidden="true">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </span>
+                        <span>
+                            <span class="block text-sm font-bold text-[#202124]">Standar PSAK / SAK EMKM</span>
+                            <span class="mt-0.5 block text-xs text-[#5F6368]">Format laporan siap audit</span>
+                        </span>
+                    </li>
+                    <li class="flex items-center gap-3 rounded-xl border border-[#E8EAED] bg-white p-4">
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FDF2EE] text-sm text-[#D97757]" aria-hidden="true">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </span>
+                        <span>
+                            <span class="block text-sm font-bold text-[#202124]">Isolasi Data &amp; RBAC</span>
+                            <span class="mt-0.5 block text-xs text-[#5F6368]">Hak akses ketat per jabatan</span>
+                        </span>
+                    </li>
+                </ul>
+            </section>
+
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 mb-12">
                 <!-- Company Info (5 cols) -->
                 <div class="lg:col-span-5">
                     <div class="mb-4">
-                        <a href="index" class="inline-block">
-                            <img src="css/logo.png" alt="CRUDWorks Logo" class="h-8 w-auto" width="144" height="32">
+                        <a href="index" class="inline-flex flex-col items-start w-[180px] leading-none">
+                            <img src="css/logo.png" alt="CRUDWorks Logo" class="h-auto w-full" width="180" height="40">
+                            <span class="mt-1 block w-full whitespace-nowrap text-[12px] font-semibold tracking-normal text-[#5F6368]">Cloud, Software, &amp; Integration</span>
                         </a>
                     </div>
                     <p class="text-[#5F6368] text-sm leading-relaxed max-w-sm mb-6">
-                        Mitra rekayasa perangkat lunak dan sistem informasi bisnis di Indonesia. Menghadirkan solusi operasional praktis dan terjangkau untuk UMKM dan Enterprise.
+                        Kami membantu usaha di Indonesia mengelola pekerjaan sehari-hari dengan software yang praktis dan terjangkau. Mulai dari pencatatan transaksi sampai penyusunan laporan, sistem kami membantu pekerjaan lebih rapi dan mudah dipantau.
                     </p>
-                    <div class="flex items-center gap-3 text-xs">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
                         <span class="inline-flex items-center gap-1.5 bg-white border border-[#DADCE0] px-3 py-1.5 rounded-lg text-[#3C4043] font-mono">
                             <i class="fa-solid fa-shield-halved text-[#1E8E3E]" aria-hidden="true"></i> Cloud Terisolasi
                         </span>
                         <span class="inline-flex items-center gap-1.5 bg-white border border-[#DADCE0] px-3 py-1.5 rounded-lg text-[#3C4043] font-mono">
-                            <i class="fa-solid fa-code text-[#D97757]" aria-hidden="true"></i> Karya Indonesia
+                            <i class="fa-solid fa-lock text-[#1E8E3E]" aria-hidden="true"></i> Data Terenkripsi
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 bg-white border border-[#DADCE0] px-3 py-1.5 rounded-lg text-[#3C4043] font-mono">
+                            <i class="fa-solid fa-database text-[#D97757]" aria-hidden="true"></i> Backup Harian
                         </span>
                     </div>
                 </div>
