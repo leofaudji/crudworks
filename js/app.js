@@ -284,7 +284,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const formData = {
                 name: document.getElementById('name').value,
                 email: document.getElementById('email').value,
-                message: document.getElementById('message').value
+                module_interest: document.getElementById('module_interest')?.value || '',
+                message: document.getElementById('message').value,
+                website_check: document.getElementById('website_check')?.value || ''
             };
 
             try {
@@ -294,20 +296,27 @@ document.addEventListener('DOMContentLoaded', () => {
                     body: JSON.stringify(formData)
                 });
 
-                const result = await response.json();
+                let result;
+                try {
+                    result = await response.json();
+                } catch (error) {
+                    throw new Error('Respons server tidak dapat dibaca.');
+                }
 
                 formStatus.classList.remove('hidden');
-                if (result.status === 'success') {
+                if (response.ok && result.status === 'success') {
                     formStatus.className = 'text-center text-sm mt-2 text-green-600 font-bold';
-                    formStatus.innerText = result.message;
+                    formStatus.innerText = result.message || 'Pesan berhasil dikirim.';
                     contactForm.reset();
                 } else {
-                    throw new Error(result.message);
+                    throw new Error(result.message || 'Pesan belum dapat dikirim.');
                 }
 
             } catch (error) {
                 formStatus.className = 'text-center text-sm mt-2 text-red-600 font-bold';
-                formStatus.innerText = 'Terjadi kesalahan saat mengirim pesan.';
+                formStatus.innerText = error instanceof Error && error.message
+                    ? error.message
+                    : 'Terjadi kesalahan saat mengirim pesan.';
             } finally {
                 submitBtn.innerText = originalBtnText;
                 submitBtn.disabled = false;
